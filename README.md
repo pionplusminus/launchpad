@@ -1,7 +1,11 @@
 # 启动台+ · Launchpad+ Custom
 
 为 Apple 芯片 Mac 打造的启动台定制版：紧凑的原生磨砂面板、更清晰的粗体文字，以及按使用情况动态更新的应用排列。
+
+基于 [dy21288/launchpad-plus](https://github.com/dy21288/launchpad-plus) 修改。本项目是独立定制版本，与上游官方发行版有所不同。
+
 ## 当前版本
+
 | 项目 | 说明 |
 | --- | --- |
 | 发布版本 | `v2.6.1-custom.1` |
@@ -32,6 +36,12 @@
 4. 在应用设置的“通用 / General”中启用“登录 Mac 时自动打开 / Open at login”，即可在登录后自动运行。
 
 本安装包没有 Developer ID 签名，也未经 Apple 公证。若 macOS 提示无法验证开发者，请先确认下载来源，再前往“系统设置 → 隐私与安全性 → 仍要打开”。
+
+### 已安装上游版本的用户
+
+本定制版沿用上游的应用标识 `com.py.qidongtai` 和 `QiDongTai` 数据目录。安装可能替换同名应用，并继续读取已有设置与排列。替换前请先退出正在运行的启动台+，并按需备份原有数据。
+
+已有配置会优先于首次安装的默认值生效；例如，之前开启的快捷键接管功能可能继续保持开启。
 
 ## 使用
 
@@ -89,3 +99,22 @@ python3 -m venv .venv-release
 构建脚本会编译应用、生成拖拽安装 DMG、检查镜像与应用签名，并输出源码 ZIP、发布说明、来源说明和 SHA-256 校验文件。产物位于 `dist/`，脚本不会安装应用或上传到 GitHub。
 
 应用使用 Swift 和 macOS 系统框架；DMG 打包依赖在 `requirements-release.txt` 中固定版本。
+
+### 校验下载文件
+
+将发布附件和对应的 `SHA256SUMS.txt` 放在同一目录，在终端进入该目录后运行：
+
+```sh
+shasum -a 256 -c LaunchpadPlus-2.6.1-custom.1-SHA256SUMS.txt
+```
+
+## 上游来源与许可证
+
+- 原项目：[dy21288/launchpad-plus](https://github.com/dy21288/launchpad-plus)
+- 所依据版本：`v2.6.1`
+- 所依据提交：[`1f1010fbbc8dd844a11a90d5ee41a40cf6a2f680`](https://github.com/dy21288/launchpad-plus/commit/1f1010fbbc8dd844a11a90d5ee41a40cf6a2f680)
+- 主要修改：macOS 26 构建适配、面板尺寸与位置、原生磨砂材质、字体、分页布局、本机动态使用排序和首次安装默认功能。
+
+**该上游源码快照未附 `LICENSE` 文件，也未发现明确允许发布修改版的授权声明。目前再分发授权尚待确认。** 本定制版没有为上游代码补授 MIT、Apache 或其他许可证；公开发布前需取得相应授权，并保留原作者和来源说明。
+
+源码中的 `README.upstream.md` 保留上游介绍，`UPSTREAM-NOTICE.txt` 和 `UPSTREAM-REVISION.txt` 记录来源信息；这些来源说明不构成新的软件许可证。
